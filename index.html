@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portofoliu Creativ</title>
+    <style>
+        /* Resetare și stiluri de bază */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #f4f6f9;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        /* Header */
+        header {
+            background-color: #1e293b;
+            color: #fff;
+            text-align: center;
+            padding: 60px 20px;
+        }
+
+        header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+
+        header p {
+            color: #94a3b8;
+            font-size: 1.1rem;
+        }
+
+        /* Container principal */
+        .container {
+            max-width: 1200px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        /* Butoane de filtrare */
+        .filter-buttons {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .filter-btn {
+            background: #fff;
+            border: 2px solid #1e293b;
+            color: #1e293b;
+            padding: 10px 24px;
+            margin: 5px;
+            font-size: 1rem;
+            font-weight: 600;
+            border-radius: 30px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .filter-btn:hover, .filter-btn.active {
+            background: #1e293b;
+            color: #fff;
+        }
+
+        /* Secțiuni categorii */
+        .category-section {
+            margin-bottom: 60px;
+        }
+
+        .category-title {
+            font-size: 1.8rem;
+            color: #1e293b;
+            margin-bottom: 25px;
+            padding-bottom: 10px;
+            border-bottom: 3px solid #3b82f6;
+            display: inline-block;
+        }
+
+        /* Grid-ul de imagini (4 pe rând pe desktop) */
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 20px;
+        }
+
+        /* Card individual */
+        .portfolio-item {
+            background: #fff;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            cursor: pointer;
+            position: relative;
+        }
+
+        .portfolio-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+        }
+
+        .portfolio-item img {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.3s ease;
+        }
+
+        .portfolio-item:hover img {
+            transform: scale(1.05);
+        }
+
+        .item-info {
+            padding: 15px;
+            background: #fff;
+            position: relative;
+            z-index: 2;
+        }
+
+        .item-info h3 {
+            font-size: 1.1rem;
+            color: #1e293b;
+            margin-bottom: 5px;
+        }
+
+        .item-info span {
+            font-size: 0.85rem;
+            color: #3b82f6;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+
+        /* Fereastră Modal (Lightbox) la click pe imagine */
+        .lightbox {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.85);
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .lightbox img {
+            max-width: 90%;
+            max-height: 85vh;
+            border-radius: 8px;
+            box-shadow: 0 0 25px rgba(0,0,0,0.5);
+        }
+
+        .lightbox-close {
+            position: absolute;
+            top: 25px;
+            right: 35px;
+            color: #fff;
+            font-size: 40px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 30px;
+            background: #1e293b;
+            color: #94a3b8;
+            margin-top: 50px;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Portofoliul Meu</h1>
+        <p>Selecție de proiecte: Identitate Vizuală & Web Design</p>
+    </header>
+
+    <div class="container">
+        
+        <!-- Butoane Filtrare -->
+        <div class="filter-buttons">
+            <button class="filter-btn active" onclick="filterCategory('all', this)">Toate (16)</button>
+            <button class="filter-btn" onclick="filterCategory('logo', this)">Logo Design (8)</button>
+            <button class="filter-btn" onclick="filterCategory('website', this)">Web Design (8)</button>
+        </div>
+
+        <!-- CATEGORIA 1: LOGO DESIGN (8 imagini) -->
+        <section class="category-section" id="section-logo">
+            <h2 class="category-title">Logo Design & Branding</h2>
+            <div class="gallery-grid">
+                
+                <div class="portfolio-item" onclick="openLightbox(this)">
+                    <img src="https://picsum.photos" alt="Logo Proiect 1">
+                    <div class="item-info">
+                        <h3>Brand TechNova</h3>
+                        <span>Logo Design</span>
+                    </div>
+                </div>
+
+                <div class="portfolio-item" onclick="openLightbox(this)">
+                    <img src="https://picsum.photos" alt="Logo Proiect 2">
+                    <div class="item-info">
+                        <h3>Cafenea Aroma</h3>
+                        <span>Logo Design</span>
+                    </div>
+                </div>
+
+                <div class="portfolio-item" onclick="openLightbox(this)">
+                    <img src="https://picsum.photos" alt="Logo Proiect 3">
+                    <div class="item-info">
+                        <h3>Studio Arhitectură</h3>
+                        <span>Logo Design</span>
+                    </div>
+                </div>
+
+                <div class="portfolio-item" onclick="openLightbox(this)">
+                    <img src="https://picsum.photos" alt="Logo Proiect 4">
+                    <div class="item-info">
+                        <h3>EcoMarket</h3>
+                        <span>Logo Design</span>
+                    </div>
+                </div>
+
+                <div class="portfolio-item" onclick="openLightbox(this)">
+                    <img src="https://picsum.photos" alt="Logo Proiect 5">
+                    <div class="item-info">
+                        <h3>Fitness Club Pro</h3>
+                        <span>Logo Design</span>
+                    </div>
+                </div>
+
+                <div class="portfolio-item" onclick="openLightbox(this)">
+                    <img src="https://picsum.photos" alt="Logo Proiect 6">
+                    <div class="item-info">
+                        <h3>Clinica Dentară</h3>
+                        <span>Logo Design</span>
+                    </div>
+                </div>
+
+                <div class="portfolio-item" onclick="openLightbox(this)">
+                    <img src="https://picsum.photos" alt="Logo Proiect 7">
+                    <div class="item-info">
+                        <h3>Agenție Turism</h3>
+                        <span>Logo Design</span>
+                    </div>
+                </div>
+
+                <div class="portfolio-item" onclick="openLightbox(this)">
+                    <img src="https://picsum.photos" alt="Logo Proiect 8">
+                    <div class="item-info">
+                        <h3>Podcast Studio</h3>
+                        <span>Logo Design</span>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- CATEGORIA 2: WEBSITE DESIGN (8 imagini) -->
+        <section class="category-section" id="section-website">
+            <h2 class="category-title">Website & UI/UX Design</h2>
+            <div class="gallery-grid">
+                
+                <div class="portfolio-item" onclick="openLightbox(this)">
+                    <img src="https://picsum.photos" alt="Website Proiect 1">
+                    <div class="item-info">
+                        <h3>Magazin Online Fashion</h3>
+                        <span>Website</span>
+                    </div>
+                </div>
+
+                <div class="portfolio-item" onclick="openLightbox(this)">
+                    <img src="https://picsum.photos" alt="Website Proiect 2">
+                    <div class="item-info">
+                        <h3>Platformă Imobiliare</h3>
+                        <span>Website</span>
+                    </div>
+                </div>
+
+                <div class="portfolio-item" onclick="openLightbox(this)">
+                    <img src="https://picsum.photos" alt="Website Proiect 3">
+                    <div class="item-info">
+                        <h3>Site Prezentare Avocat</h3>
+                        <span>Website</span>
+                    </div>
+                </div>
+
+                <div class="portfolio-item" onclick="openLightbox(this)">
+                    <img src="https://picsum.photos" alt="Website Proiect 4">
+                    <div class="item-info">
+                        <h3>Landing Page Aplicație</h3>
+                        <span>Website</span>
+                    </div>
+                </div>
+
+                <div class="portfolio-item" onclick="openLightbox(this)">
+                    <img src="https://picsum.photos" alt="Website Proiect 5">
+                    <div class="item-info">
+                        <h3>Blog Culinare & Rețete</h3>
+                        <span>Website</span>
+                    </div>
+                </div>
+
+                <div class="portfolio-item" onclick="openLightbox(this)">
+                    <img src="https://picsum.photos" alt="Website Proiect 6">
+                    <div class="item-info">
+                        <h3>Restaurant & Rezervări</h3>
+                        <span>Website</span>
+                    </div>
+                </div>
+
+                <div class="portfolio-item" onclick="openLightbox(this)">
+                    <img src="https://picsum.photos" alt="Website Proiect 7">
+                    <div class="item-info">
+                        <h3>Portofoliu Fotograf</h3>
+                        <span>Website</span>
+                    </div>
+                </div>
+
+                <div class="portfolio-item" onclick="openLightbox(this)">
+                    <img src="https://picsum.photos" alt="Website Proiect 8">
+                    <div class="item-info">
+                        <h3>Platformă Cursuri Online</h3>
+                        <span>Website</span>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+    </div>
+
+    <!-- Lightbox pentru vizualizare mărită -->
+    <div class="lightbox" id="lightbox" onclick="closeLightbox()">
+        <span class="lightbox-close">&times;</span>
+        <img id="lightbox-img" src="" alt="Previzualizare">
+    </div>
+
+    <footer>
+        <p>&copy; 2026 Portofoliu Creativ. Toate drepturile rezervate.</p>
+    </footer>
+
+    <script>
+        // Funcție pentru filtrarea categoriilor
+        function filterCategory(category, btn) {
+            // Actualizează butonul activ
+            document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+
+            const logoSection = document.getElementById('section-logo');
+            const webSection = document.getElementById('section-website');
+
+            if (category === 'all') {
+                logoSection.style.display = 'block';
+                webSection.style.display = 'block';
+            } else if (category === 'logo') {
+                logoSection.style.display = 'block';
+                webSection.style.display = 'none';
+            } else if (category === 'website') {
+                logoSection.style.display = 'none';
+                webSection.style.display = 'block';
+            }
+        }
+
+        // Funcții pentru Lightbox (mărire imagine la click)
+        function openLightbox(element) {
+            const imgSrc = element.querySelector('img').src;
+            document.getElementById('lightbox-img').src = imgSrc;
+            document.getElementById('lightbox').style.display = 'flex';
+        }
+
+        function closeLightbox() {
+            document.getElementById('lightbox').style.display = 'none';
+        }
+    </script>
+
+</body>
+</html>
